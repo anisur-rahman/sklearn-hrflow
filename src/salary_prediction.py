@@ -45,3 +45,13 @@ prediction = model.predict(new_employee)
 # The format spec ",.2f" adds thousands separators and 2 decimal places.
 # Output: Predicted Salary: $90,000.00
 print(f"Predicted Salary: ${prediction[0]:,.2f}")
+
+# Step 8: Inspect what the model learned
+# intercept_ is a single number: the predicted salary at 0 years of experience.
+# Output: Base Salary (Intercept): $30,000.00
+print(f"Base Salary (Intercept): ${model.intercept_:,.2f}")
+
+# coef_ is an array with one slope per feature (column in X). We have one
+# feature, so coef_[0] is how much salary rises per extra year of experience.
+# Output: Raise per Year (Slope): $10,000.00
+print(f"Raise per Year (Slope): ${model.coef_[0]:,.2f}")
