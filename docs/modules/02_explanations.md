@@ -6,7 +6,8 @@ Detailed explanations of the Module 02 code, written while working through it.
 [`src/rule_based_ai.py`](../../src/rule_based_ai.py) ·
 [`src/machine_learning_example.py`](../../src/machine_learning_example.py) ·
 [`src/artificial_neuron.py`](../../src/artificial_neuron.py) ·
-[`src/neural_network_example.py`](../../src/neural_network_example.py)
+[`src/neural_network_example.py`](../../src/neural_network_example.py) ·
+[`tests/test_ai_fundamentals.py`](../../tests/test_ai_fundamentals.py)
 
 ## Module 02 summary
 
@@ -285,6 +286,107 @@ print(f"Completed: {probabilities[0][1]:.1%}")   # Completed: 100.0%
 ```
 
 **Be careful with "100%."** With only 8 training examples that separate perfectly, the network becomes overconfident. Real data is messier, and you'll learn to check and fix probabilities in Module 54 (probability calibration). This is a demo, not a trustworthy model.
+
+---
+
+## 5. Automated tests — `tests/test_ai_fundamentals.py`
+
+```bash
+uv run pytest -v
+```
+
+Output:
+
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- ~/.venvs/sklearn-hrflow/bin/python3
+cachedir: .pytest_cache
+rootdir: /Volumes/SANDISK SSD/ml/sklearn-hrflow
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 6 items
+
+tests/test_ai_fundamentals.py::test_leave_approval PASSED                [ 16%]
+tests/test_ai_fundamentals.py::test_leave_rejection PASSED               [ 33%]
+tests/test_ai_fundamentals.py::test_manager_approval PASSED              [ 50%]
+tests/test_ai_fundamentals.py::test_invalid_leave_request PASSED         [ 66%]
+tests/test_ai_fundamentals.py::test_artificial_neuron PASSED             [ 83%]
+tests/test_ai_fundamentals.py::test_negative_neuron_output PASSED        [100%]
+
+============================== 6 passed in 0.02s ===============================
+```
+
+### What the tests check
+
+Each test calls a function with known inputs and uses `assert` to check the result. If the condition is `False`, the test fails.
+
+| Test                          | Call                                 | Expected                                 | Covers                    |
+| ----------------------------- | ------------------------------------ | ---------------------------------------- | ------------------------- |
+| `test_leave_approval`         | `evaluate_leave_request(15, 3)`      | `"Approved"`                             | Rule 4                    |
+| `test_leave_rejection`        | `evaluate_leave_request(5, 10)`      | `"Rejected: Insufficient leave balance"` | Rule 2                    |
+| `test_manager_approval`       | `evaluate_leave_request(15, 7)`      | `"Manager approval required"`            | Rule 3                    |
+| `test_invalid_leave_request`  | `evaluate_leave_request(15, 0)`      | `"Invalid request"`                      | Rule 1                    |
+| `test_artificial_neuron`      | `artificial_neuron(20, 5, 2, 4, 10)` | `70`                                     | 40 + 20 + 10 = 70         |
+| `test_negative_neuron_output` | `artificial_neuron(1, 1, -2, -3, 0)` | `0`                                      | −2 − 3 + 0 = −5, ReLU → 0 |
+
+Every rule in `evaluate_leave_request` has its own test, and the neuron is tested with both a positive and a negative weighted sum.
+
+### How pytest works
+
+- It looks for files named **`test_*.py`** and runs every function inside whose name starts with **`test_`**.
+- **`-v`** (verbose) prints one line per test instead of just dots.
+- **`.pytest_cache/`** is created on the first run to remember results (e.g. which tests failed last time). pytest puts its own `.gitignore` inside it, so git ignores it automatically.
+
+### Problem: `ModuleNotFoundError: No module named 'src'`
+
+The original command worked:
+
+```bash
+uv run python -m pytest tests/test_ai_fundamentals.py -v    # 6 passed
+```
+
+but plain `pytest` failed:
+
+```
+$ uv run pytest tests/test_ai_fundamentals.py
+E   ModuleNotFoundError: No module named 'src'
+ERROR tests/test_ai_fundamentals.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+```
+
+**Why:** `python -m pytest` adds the current folder to Python's import path, so `from src.rule_based_ai import ...` works. Plain `pytest` doesn't, so Python can't find the `src` folder.
+
+**Fix** — added to `pyproject.toml`:
+
+```toml
+[tool.pytest.ini_options]
+# Add the project root to the import path so tests can "from src... import"
+pythonpath = ["."]
+# Where "uv run pytest" looks for tests when no path is given
+testpaths = ["tests"]
+```
+
+Now all of these work:
+
+```bash
+uv run pytest -v                                         # all tests in tests/
+uv run pytest tests/test_ai_fundamentals.py -v           # one file
+uv run python -m pytest tests/test_ai_fundamentals.py -v # original command
+```
+
+### Suggestion: importing runs the scripts' `print()` lines
+
+When the test imports `src/rule_based_ai.py`, Python runs the **whole file**, including the demo lines at the bottom (`result = evaluate_leave_request(15, 3)` and `print(result)`). pytest captures that output, so it's harmless here. But a script that trained a model at import time would make every test slow.
+
+The usual fix is to wrap the demo part:
+
+```python
+if __name__ == "__main__":
+    result = evaluate_leave_request(15, 3)
+    print(result)
+```
+
+`__name__` is `"__main__"` only when the file is run directly (`uv run python src/rule_based_ai.py`), not when it's imported by a test — so the demo runs in the first case and is skipped in the second.
 
 ---
 

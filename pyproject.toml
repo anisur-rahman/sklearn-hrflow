@@ -19,3 +19,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+# Add the project root to the import path so tests can "from src... import"
+pythonpath = ["."]
+# Where "uv run pytest" looks for tests when no path is given
+testpaths = ["tests"]
