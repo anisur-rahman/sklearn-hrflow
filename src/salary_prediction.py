@@ -55,3 +55,31 @@ print(f"Base Salary (Intercept): ${model.intercept_:,.2f}")
 # feature, so coef_[0] is how much salary rises per extra year of experience.
 # Output: Raise per Year (Slope): $10,000.00
 print(f"Raise per Year (Slope): ${model.coef_[0]:,.2f}")
+
+# Step 9: Predict multiple employee salaries at once
+# Each inner list is one new employee (a row), same 2D shape as X.
+new_employees = [
+    [2],
+    [4],
+    [6],
+    [8],
+    [10],
+]
+
+# predict() handles all rows in one call and returns one salary per row:
+# array([ 50000.,  70000.,  90000., 110000., 130000.])
+predictions = model.predict(new_employees)
+
+# zip() pairs each employee row with its predicted salary, in order.
+# employee is a list like [2], so employee[0] gets the years of experience.
+# Output:
+# Experience: 2 years, Salary: $50,000.00
+# Experience: 4 years, Salary: $70,000.00
+# Experience: 6 years, Salary: $90,000.00
+# Experience: 8 years, Salary: $110,000.00
+# Experience: 10 years, Salary: $130,000.00
+for employee, salary in zip(new_employees, predictions):
+    print(
+        f"Experience: {employee[0]} years, "
+        f"Salary: ${salary:,.2f}"
+    )
