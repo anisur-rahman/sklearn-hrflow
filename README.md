@@ -87,14 +87,14 @@ flowchart TD
 
 60 modules, from beginner to production-level machine learning. Notes for each completed module are in [`docs/modules/`](docs/modules/).
 
-**Progress: 1 / 60**
+**Progress: 2 / 60**
 
 ### Phase 1 — Machine learning fundamentals
 
 | Module | Topics                                                         | Status |
 | ------ | -------------------------------------------------------------- | ------ |
 | 01     | [Introduction to Scikit-learn](docs/modules/01_introduction_to_sklearn.md) · [explanations](docs/modules/01_explanations.md) | ✅     |
-| 02     | Artificial intelligence vs ML vs deep learning · [explanations](docs/modules/02_explanations.md) | 🚧     |
+| 02     | [Artificial intelligence vs ML vs deep learning](docs/modules/02_ai_vs_ml_vs_dl.md) · [explanations](docs/modules/02_explanations.md) | ✅     |
 | 03     | Supervised, unsupervised and reinforcement learning            |        |
 | 04     | Features, labels, samples and datasets                         |        |
 | 05     | Mean, median, variance and standard deviation                  |        |
@@ -183,6 +183,43 @@ flowchart TD
 | 58     | Automated testing with Pytest                    |        |
 | 59     | MLflow, DVC, GitHub Actions and Docker           |        |
 | 60     | AWS deployment, monitoring, drift and retraining |        |
+
+## Completed modules
+
+### Module 01 — Introduction to Scikit-learn
+
+Learned the basic Scikit-learn workflow (import → create → `fit()` → `predict()`) with an HRFlow salary prediction example.
+
+- **Topics:** what Scikit-learn and machine learning are, features vs target, why `X` is 2D, coefficient and intercept, batch prediction, using Pandas DataFrames with Scikit-learn
+- **Code:** [`salary_prediction.py`](src/salary_prediction.py), [`salary_prediction_pandas.py`](src/salary_prediction_pandas.py)
+- **Notes:** [lesson](docs/modules/01_introduction_to_sklearn.md) · [explanations](docs/modules/01_explanations.md)
+
+### Module 02 — Artificial Intelligence, Machine Learning and Deep Learning
+
+Implemented foundational AI and machine learning concepts using practical HRFlow examples.
+
+**Topics covered**
+
+- Artificial Intelligence and rule-based decision systems
+- Machine Learning and Linear Regression
+- Artificial Neural Networks
+- Weights, biases and activation functions
+- Multilayer Perceptron classification
+- StandardScaler and Scikit-learn Pipeline
+- Generative AI and Agentic AI fundamentals
+- Automated unit testing with Pytest
+
+**Practical implementations**
+
+- Rule-based employee leave approval — [`rule_based_ai.py`](src/rule_based_ai.py)
+- Employee salary prediction — [`machine_learning_example.py`](src/machine_learning_example.py)
+- Artificial neuron implementation from scratch — [`artificial_neuron.py`](src/artificial_neuron.py)
+- Employee training completion prediction using MLPClassifier — [`neural_network_example.py`](src/neural_network_example.py)
+- Unit tests — [`test_ai_fundamentals.py`](tests/test_ai_fundamentals.py) (6 passing)
+
+**Notes:** [lesson](docs/modules/02_ai_vs_ml_vs_dl.md) · [explanations](docs/modules/02_explanations.md)
+
+All examples use synthetic data for educational purposes.
 
 ## Project structure
 
