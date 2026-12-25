@@ -1,7 +1,7 @@
 [project]
 name = "sklearn-hrflow"
 version = "0.1.0"
-description = "Add your description here"
+description = "HRFlow — Intelligent Workforce Analytics and ML Platform: learn scikit-learn from beginner to advanced ML engineering with synthetic HR data."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
