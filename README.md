@@ -94,7 +94,7 @@ flowchart TD
 | Module | Topics                                                         | Status |
 | ------ | -------------------------------------------------------------- | ------ |
 | 01     | [Introduction to Scikit-learn](docs/modules/01_introduction_to_sklearn.md) · [explanations](docs/modules/01_explanations.md) | ✅     |
-| 02     | Artificial intelligence vs ML vs deep learning                 |        |
+| 02     | Artificial intelligence vs ML vs deep learning · [explanations](docs/modules/02_explanations.md) | 🚧     |
 | 03     | Supervised, unsupervised and reinforcement learning            |        |
 | 04     | Features, labels, samples and datasets                         |        |
 | 05     | Mean, median, variance and standard deviation                  |        |
