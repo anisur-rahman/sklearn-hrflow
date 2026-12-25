@@ -20,3 +20,6 @@ models/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !models/.gitkeep
+
+# Editor settings (machine-specific paths)
+.vscode/
