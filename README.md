@@ -83,10 +83,113 @@ flowchart TD
     F --> G --> H --> I --> J
 ```
 
+## Learning roadmap
+
+60 modules, from beginner to production-level machine learning. Notes for each completed module are in [`docs/modules/`](docs/modules/).
+
+**Progress: 1 / 60**
+
+### Phase 1 — Machine learning fundamentals
+
+| Module | Topics                                                         | Status |
+| ------ | -------------------------------------------------------------- | ------ |
+| 01     | [Introduction to Scikit-learn](docs/modules/01_introduction_to_sklearn.md) | ✅     |
+| 02     | Artificial intelligence vs ML vs deep learning                 |        |
+| 03     | Supervised, unsupervised and reinforcement learning            |        |
+| 04     | Features, labels, samples and datasets                         |        |
+| 05     | Mean, median, variance and standard deviation                  |        |
+| 06     | Covariance and correlation                                     |        |
+| 07     | Estimators, transformers and predictors                        |        |
+| 08     | `fit()`, `transform()`, `fit_transform()`, `predict()`, `score()` |     |
+
+### Phase 2 — Data preparation
+
+| Module | Topics                                                       | Status |
+| ------ | ------------------------------------------------------------ | ------ |
+| 09     | Generate 5,000 synthetic HRFlow employee records             |        |
+| 10     | Exploratory data analysis (EDA)                              |        |
+| 11     | Training, validation and testing datasets                    |        |
+| 12     | `train_test_split()`                                         |        |
+| 13     | Missing values — SimpleImputer, KNNImputer                   |        |
+| 14     | Categorical encoding — OneHotEncoder, OrdinalEncoder         |        |
+| 15     | Feature scaling — StandardScaler, MinMaxScaler, RobustScaler |        |
+| 16     | Outliers and data cleaning                                   |        |
+| 17     | Feature engineering                                          |        |
+| 18     | Feature selection                                            |        |
+| 19     | ColumnTransformer                                            |        |
+| 20     | Scikit-learn Pipeline and data leakage                       |        |
+
+### Phase 3 — Regression algorithms
+
+| Module | Topics                                     | Status |
+| ------ | ------------------------------------------ | ------ |
+| 21     | Simple Linear Regression                   |        |
+| 22     | Multiple Linear Regression                 |        |
+| 23     | Polynomial Regression                      |        |
+| 24     | Cost function and gradient descent         |        |
+| 25     | Ridge Regression — L2 regularization       |        |
+| 26     | Lasso Regression — L1 regularization       |        |
+| 27     | ElasticNet Regression                      |        |
+| 28     | Decision Tree Regression                   |        |
+| 29     | Random Forest Regression                   |        |
+| 30     | Regression evaluation — MAE, MSE, RMSE, R² |        |
+
+### Phase 4 — Classification algorithms
+
+| Module | Topics                                            | Status |
+| ------ | ------------------------------------------------- | ------ |
+| 31     | Logistic Regression                               |        |
+| 32     | K-Nearest Neighbors (KNN)                         |        |
+| 33     | Naive Bayes                                       |        |
+| 34     | Decision Tree Classifier                          |        |
+| 35     | Random Forest Classifier                          |        |
+| 36     | Support Vector Machine (SVM)                      |        |
+| 37     | Confusion matrix                                  |        |
+| 38     | Accuracy, precision, recall and F1-score          |        |
+| 39     | ROC curve, AUC and classification thresholds      |        |
+| 40     | Imbalanced datasets, class weights and resampling |        |
+
+### Phase 5 — Unsupervised learning
+
+| Module | Topics                               | Status |
+| ------ | ------------------------------------ | ------ |
+| 41     | K-Means Clustering                   |        |
+| 42     | Elbow method and silhouette score    |        |
+| 43     | Hierarchical Clustering              |        |
+| 44     | DBSCAN                               |        |
+| 45     | Principal Component Analysis (PCA)   |        |
+| 46     | Anomaly detection — Isolation Forest |        |
+
+### Phase 6 — Advanced machine learning
+
+| Module | Topics                                                        | Status |
+| ------ | ------------------------------------------------------------- | ------ |
+| 47     | Overfitting, underfitting and bias-variance tradeoff          |        |
+| 48     | Cross-validation and StratifiedKFold                          |        |
+| 49     | GridSearchCV                                                  |        |
+| 50     | RandomizedSearchCV                                            |        |
+| 51     | Bagging, boosting, voting and stacking                        |        |
+| 52     | AdaBoost, Gradient Boosting and HistGradientBoosting          |        |
+| 53     | Feature importance, permutation importance and explainability |        |
+| 54     | Probability calibration and model comparison                  |        |
+
+### Phase 7 — Production ML engineering and MLOps
+
+| Module | Topics                                           | Status |
+| ------ | ------------------------------------------------ | ------ |
+| 55     | Model saving and loading with Joblib             |        |
+| 56     | Complete training and inference pipelines        |        |
+| 57     | FastAPI and Pydantic model deployment            |        |
+| 58     | Automated testing with Pytest                    |        |
+| 59     | MLflow, DVC, GitHub Actions and Docker           |        |
+| 60     | AWS deployment, monitoring, drift and retraining |        |
+
 ## Project structure
 
 ```
 sklearn-hrflow/
+├── docs/
+│   └── modules/      # learning notes, one file per module
 ├── data/
 │   ├── raw/          # original synthetic datasets (not committed)
 │   └── processed/    # cleaned, feature-engineered data (not committed)
