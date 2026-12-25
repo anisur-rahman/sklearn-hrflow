@@ -9,7 +9,7 @@ How this project's environment was set up, every problem hit along the way, what
 | Project location      | External SSD (exFAT): `/Volumes/SANDISK SSD/ml/sklearn-hrflow` |
 | Python                | 3.12, managed by `uv`                                         |
 | Virtual environment   | `~/.venvs/sklearn-hrflow` (internal disk, **not** `.venv`)    |
-| Shell setting         | `export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"` in `~/.zshrc` |
+| Shell setting         | `export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"` in `~/.zshenv` |
 | Editor                | VS Code, interpreter `~/.venvs/sklearn-hrflow/bin/python`     |
 
 ### Setup steps, in order
@@ -21,8 +21,8 @@ uv init --python 3.12
 # 2. Keep the virtual environment off the exFAT SSD (see Problem 2)
 echo '
 # uv: keep project venvs off the exFAT SSD (sklearn-hrflow)
-export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"' >> ~/.zshrc
-source ~/.zshrc
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"' >> ~/.zshenv
+source ~/.zshenv
 
 # 3. Install dependencies (recorded in pyproject.toml and uv.lock)
 uv add scikit-learn numpy pandas matplotlib seaborn joblib
@@ -84,7 +84,7 @@ Deleting the `._*` files (e.g. with `dot_clean`) only works until the next insta
 **Fix:** keep the code on the SSD but put the virtual environment on the internal disk (APFS, which supports extended attributes natively):
 
 ```bash
-export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"   # in ~/.zshrc
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"   # in ~/.zshenv
 rm -rf .venv ._.venv
 uv add scikit-learn numpy pandas matplotlib seaborn joblib
 ```
@@ -125,7 +125,21 @@ warning: Failed to hardlink files; falling back to full copy. This may lead to d
 - **`VIRTUAL_ENV ... does not match ... .venv`** — the environment was activated (`VIRTUAL_ENV` was set), but in that terminal `UV_PROJECT_ENVIRONMENT` was **not** set, so uv fell back to its default `.venv`. uv doesn't automatically use whatever environment is activated; it uses the project's configured one.
 - **`Failed to hardlink files; falling back to full copy`** — uv keeps a package cache on the internal disk and normally *hardlinks* files from it into the environment (instant, no extra space). Hardlinks can't cross between two different disks, so it copied all 110 packages instead. Harmless by itself, but a clear sign uv was building on the SSD.
 
-**Cause:** the terminal had stale settings. `~/.zshrc` was correct, but VS Code **restores terminals from previous sessions**, and a restored terminal keeps its old environment variables — closing and reopening the panel doesn't start a fresh shell. Running `source ~/.zshrc` in one tab also only affects that tab.
+**Cause:** the setting was originally in `~/.zshrc`, which zsh only loads for **interactive** terminals. Two things skipped it:
+
+1. **Non-interactive shells** — shells started by tools (Claude Code's shell and its `!` commands, editor tasks, extensions) don't load `~/.zshrc` at all.
+2. **Restored terminals** — VS Code restores terminals from previous sessions, and a restored terminal keeps its old environment variables; closing and reopening the panel doesn't start a fresh shell. Running `source ~/.zshrc` in one tab also only affects that tab.
+
+**Permanent fix:** the setting was moved to **`~/.zshenv`**, which every zsh loads — interactive or not:
+
+```bash
+# ~/.zshenv
+# uv: keep project venvs off the exFAT SSD (sklearn-hrflow)
+# In .zshenv (not .zshrc) so non-interactive shells get it too.
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"
+```
+
+and removed from `~/.zshrc` so it's only set in one place. Verified with `zsh -c 'echo $UV_PROJECT_ENVIRONMENT'` (non-interactive) and `zsh -ic '...'` (interactive) — both print the path. Already-open terminals still need restarting once.
 
 **How to check:**
 
@@ -136,7 +150,7 @@ echo $UV_PROJECT_ENVIRONMENT    # should print .../.venvs/sklearn-hrflow
 If it prints nothing:
 
 ```bash
-source ~/.zshrc                 # fixes the current terminal
+source ~/.zshenv                # fixes the current terminal
 ```
 
 and in VS Code: Cmd+Shift+P → **Terminal: Kill All Terminals**, then open a new one, so old terminals aren't restored.

@@ -110,7 +110,7 @@ uv run python -c "import sklearn; print(sklearn.__version__)"
 > **Note for this repo:** the project lives on an exFAT external SSD, where macOS creates hidden `._*` files that break packages inside `.venv` (matplotlib fails to import). The virtual environment is therefore kept on the internal disk:
 >
 > ```bash
-> export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"   # in ~/.zshrc
+> export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/sklearn-hrflow"   # in ~/.zshenv
 > source ~/.venvs/sklearn-hrflow/bin/activate                   # instead of .venv/bin/activate
 > ```
 
