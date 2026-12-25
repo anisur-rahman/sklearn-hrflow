@@ -6,7 +6,6 @@
 
 # Import Pandas for the data table and the LinearRegression model
 import pandas as pd
-
 from sklearn.linear_model import LinearRegression
 
 # Step 1: Create historical employee data
