@@ -93,7 +93,7 @@ flowchart TD
 
 | Module | Topics                                                         | Status |
 | ------ | -------------------------------------------------------------- | ------ |
-| 01     | [Introduction to Scikit-learn](docs/modules/01_introduction_to_sklearn.md) | ✅     |
+| 01     | [Introduction to Scikit-learn](docs/modules/01_introduction_to_sklearn.md) · [explanations](docs/modules/01_explanations.md) | ✅     |
 | 02     | Artificial intelligence vs ML vs deep learning                 |        |
 | 03     | Supervised, unsupervised and reinforcement learning            |        |
 | 04     | Features, labels, samples and datasets                         |        |
@@ -189,7 +189,8 @@ flowchart TD
 ```
 sklearn-hrflow/
 ├── docs/
-│   └── modules/      # learning notes, one file per module
+│   ├── modules/                     # learning notes and explanations per module
+│   └── setup_and_troubleshooting.md # environment setup and every fix
 ├── data/
 │   ├── raw/          # original synthetic datasets (not committed)
 │   └── processed/    # cleaned, feature-engineered data (not committed)
@@ -204,7 +205,7 @@ sklearn-hrflow/
 
 ## Getting started
 
-Requires [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/). Hit a setup problem? See [Setup and Troubleshooting](docs/setup_and_troubleshooting.md).
 
 ```bash
 git clone https://github.com/anisur-rahman/sklearn-hrflow.git
